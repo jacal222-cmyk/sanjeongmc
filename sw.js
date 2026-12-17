@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sanjeongmc-v1';
+const CACHE_NAME = 'sanjeongmc-v2';
 const ASSETS = [
   './',
   './index.html',
