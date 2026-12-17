@@ -333,8 +333,9 @@
 
     var isSamsung = /SamsungBrowser/i.test(ua);
     var isWhale = /Whale/i.test(ua);
+    var isBrave = /Brave/i.test(ua);
     var isFirefox = /Firefox|FxiOS/i.test(ua);
-    var isChromeUA = /Chrome\//.test(ua) && !/SamsungBrowser|Whale|Edg|OPR|FxiOS|CriOS/.test(ua);
+    var isChromeUA = /Chrome\//.test(ua) && !/SamsungBrowser|Whale|Brave|Edg|OPR|FxiOS|CriOS/.test(ua);
     var isIOSChrome = /CriOS/i.test(ua);
 
     var installBtn = document.getElementById('installBtn');
@@ -422,6 +423,16 @@
             '오른쪽 위 <b>[추가]</b>를 누르면 바탕화면에 생깁니다.'
           ],
           foot: '안드로이드 설치 파일(.apk)은 아이폰에서는 설치되지 않습니다.'
+        };
+      }
+      if (isBrave) {
+        return {
+          title: '브레이브는 설치 팝업을 지원하지 않아요',
+          steps: [
+            '브레이브에서는 앱 설치 팝업이 뜨지 않습니다. <b>크롬</b>에서 이 페이지를 열면 버튼 한 번으로 설치됩니다.',
+            '그대로 쓰시려면 오른쪽 아래 <b>⋮ (메뉴)</b> → <b>[홈 화면에 추가]</b>를 누르면 바로가기가 생깁니다.'
+          ],
+          foot: '카카오톡·네이버로 받은 링크라면 <b>[다른 브라우저로 열기]</b>로 크롬에서 열어 주세요.'
         };
       }
       if (isSamsung) {
