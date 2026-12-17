@@ -150,6 +150,13 @@
     .hidden { display: none; }
   </style>
   <script>
+    /* 0) 안드로이드 카톡 안에서 열렸다면, 아무것도 누르지 않아도 바로 외부 브라우저(크롬 등)로 넘깁니다. */
+    (function () {
+      var ua0 = navigator.userAgent || '';
+      if (/KAKAOTALK/i.test(ua0) && /Android/i.test(ua0)) {
+        window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(window.location.href);
+      }
+    })();
     /* 1) 이미 앱으로 실행 중이면 곧바로 교회 홈페이지로 */
     (function () {
       var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true || window.location.search.indexOf('standalone=1') !== -1;
@@ -231,10 +238,17 @@
     /* ---------- 인앱 브라우저 배너 ---------- */
     if (inApp) {
       var label = inAppLabel[inApp] || '앱';
-      if (isAndroid) {
-        escapeText.textContent = label + ' 안에서 열려 있어요 → 크롬으로 여세요';
-      } else if (isIOS && inApp === 'kakao') {
-        escapeText.textContent = label + ' 안에서는 설치가 안 돼요 → 사파리로 여세요';
+      if (inApp === 'kakao' && isIOS) {
+        /* 카톡 아이폰: 자동 이동이 안 되므로 짧은 안내만 */
+        escapeText.textContent = '오른쪽 아래 ⋮ → [Safari로 열기]를 눌러 주세요';
+        escapeBtn.classList.add('hidden');
+      } else if (inApp === 'kakao') {
+        /* 카톡 안드로이드: 자동으로 넘어가지만, 막히면 이 버튼으로 한 번 더 */
+        escapeText.textContent = '카카오톡 안에서는 설치가 안 돼요 → 크롬으로 여세요';
+        escapeBtn.textContent = '크롬(외부 브라우저)으로 열기';
+      } else if (isAndroid) {
+        escapeText.textContent = label + ' 안에서 열려 있어요 → 외부 브라우저로 여세요';
+        escapeBtn.textContent = '크롬으로 열기';
       } else {
         escapeText.textContent = label + ' 안에서는 설치가 안 돼요';
         escapeBtn.textContent = '설치 방법 보기';
@@ -262,6 +276,10 @@
 
     /* ---------- 기기별 짧은 안내 (1~2줄) ---------- */
     function hintText() {
+      if (inApp === 'kakao' && isIOS) {
+        return '카카오톡에서는 설치 팝업이 뜨지 않아요.<br />'
+             + '오른쪽 아래 <b>⋮</b> → <b>[Safari로 열기]</b>를 누른 뒤, 사파리에서 <b>공유(⬆️) → [홈 화면에 추가]</b>를 눌러 주세요.';
+      }
       if (inApp) {
         var label = inAppLabel[inApp] || '이 앱';
         return label + ' 안에서는 설치 팝업이 뜨지 않아요.<br />'
